@@ -17,9 +17,11 @@ user-invocable: true
 
 干完就停，**不指挥用户下一步**。
 
+为**工程师厂长**配画面时，先读`$CODEX_HOME/profiles/changzhang-editing.md`（未设置 `CODEX_HOME` 时读取 `~/.codex/profiles/changzhang-editing.md`），按档案将剪后口播对应到实拍、动画和数据落点。当期明确要求优先；其他创作者沿用各自要求。
+
 先读取并执行 [业务 Skill 的阶段合同](../../references/business-workflow-contract.md)。
 模块写法的硬规矩见 [模块契约](references/visual-module-contract.md)，
-判断规则见 [画面判断](references/visual-judgment.md)。
+科技口播的实拍选材、连续动作及暗色构图见 [实拍与二维解释](references/visual-judgment.md#实拍与二维解释)。录屏标注沿用同文的运动窗口规则。
 
 ## 0. 就绪
 
@@ -64,7 +66,8 @@ node "<插件根>/scripts/videocut-cli.cjs" visual remove <project> --id vis-000
 
 ```text
 画面正是他说的东西     → 标注：圈住、说到哪个词圈哪里。真证据不许盖
-画面弱相关/空白       → 小黑动画：整屏白底，从风格库做
+科技口播仅有人物       → 按「实拍与二维解释」寻找对应活动影像和证据，再设计需要的解释镜头
+录屏弱相关/空白       → 若选用小黑风格，按注册表制作对应解释动画
 画面自身足够清楚      → 不动。这是最常见的正确答案（实测 13 段里 4 段不动）
 ```
 
@@ -104,7 +107,7 @@ node "<插件根>/scripts/videocut-cli.cjs" visual remove <project> --id vis-000
 - 不许把每段都做点什么——铺满不是目标，不动是常见答案
 - 不许存秒数、不许目测坐标、不许在白底页面上加压暗
 - 没有真实内容不许拿占位图充数
-- 风格从注册表选，不得凭空发明
+- 角色模板从注册表选择。自制实拍镜头和原创二维解释按本期明确的画风与模块契约入轨
 - **品牌图标用官方字形，不许手画替身**（X 用两笔交叉线画过，被用户抓了）。
   本地索引没有的，从 simple-icons 取单色官方 glyph（黑白风格正好配），
   原 svg 存进模块目录备查；同一条片里同一品牌只能长一个样

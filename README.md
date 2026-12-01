@@ -1,6 +1,29 @@
 # chengfeng-videocut-skills
 
-chengfeng-videocut 的公开 **Codex Plugin 安装入口**。软件本体 Runtime / Studio 的源码与发行产物在 [chengfeng-videocut](https://github.com/Agentchengfeng/chengfeng-videocut)。
+本仓同时提供可独立使用的本地动画 Skills，以及 chengfeng-videocut 的公开 **Codex Plugin 安装入口**。软件本体 Runtime / Studio 的源码与发行产物在 [chengfeng-videocut](https://github.com/Agentchengfeng/chengfeng-videocut)。
+
+## 先为 Codex 安装本地动画 Skills
+
+在完整的本地仓库根目录运行（只需 Node.js 18+，注册技能前无需安装渲染依赖）：
+
+```sh
+node bin/install-local-skills.cjs install --dry-run
+node bin/install-local-skills.cjs install
+node bin/install-local-skills.cjs doctor
+```
+
+也可使用 `npm run install:skills` 和 `npm run doctor:skills`。这组命令用于本地源码仓库；下文的 GitHub npx bootstrap 仍只安装发布的 Plugin。
+
+| Skill | 用途 |
+|---|---|
+| `$auto-video-motion` | 二维动画、粒子背景、转场、汽车原理场景 |
+| `$auto-video-assets` | 动画与视频素材的搜集、整理和复用 |
+| [$auto-video-edit](automotive-video/skills/auto-video-edit/SKILL.md) | [Chengfeng 混合素材配画面](automotive-video/skills/auto-video-edit/references/chengfeng-mixed-visuals.md)，协同真实视频、Remotion、Blender 与剪映 |
+| `$adas-series-intro` | 复用辅助驾驶系列竖屏标准开头 |
+
+安装到 `$CODEX_HOME/skills`，未设置时为 `~/.codex/skills`。Windows 创建目录联接，macOS/Linux 创建目录符号链接，保留技能到本仓公共脚本和素材的真实路径；仓库需保留在原位置。重复安装可复用现有正确链接，同名的其他安装会保留并报告。`doctor` 四项均为 `ready` 代表注册检查通过，缺失或冲突返回非零退出码。
+
+安装后下一轮对话可发现这些技能；当前对话可按输出的 `source` 路径读取 `SKILL.md`。注册通过不等于渲染环境就绪：开始渲染前在 `automotive-video` 运行 `npm ci`，并检查所需的 FFmpeg/FFprobe。本地动画默认 **1080×1920（宽×高）、9:16 竖屏**，为右侧互动区与底部文案区留空。
 
 本地共用动画见 [common 公共资源](common/README.md)：[辅助驾驶系列标准开头 1 · V2](common/skills/adas-series-intro/SKILL.md) 提供四图车型槽、俯视辅助驾驶进化与红色报错、论文、四维及带方案留位的五档，时长 16.333 秒；每期先询问车型与方案档位，保留 V1 配置兼容。它是可复制的支持模板，不改变已发布的 Plugin 七入口或安装身份。
 
@@ -8,7 +31,7 @@ chengfeng-videocut 的公开 **Codex Plugin 安装入口**。软件本体 Runtim
 
 本工作区另有独立的 [汽车科技视频工具包](automotive-video/README.md)：面向粗剪后的口播，提供可检索素材库、二维汽车组件、粒子/背景/转场、场景预览与合成。入口为 `$auto-video-edit`、`$auto-video-assets`、`$auto-video-motion`；其自有素材和项目不写入官方插件缓存。
 
-Plugin 提供给 Agent 的方法和确认工具；Runtime 执行工程操作并提供工作台。安装 Plugin、准备 Runtime、完成视频是三件不同的事。本仓不是已经停用的链接页，也不是新的独立 Skills 全套下载器。
+Plugin 提供给 Agent 的方法和确认工具；Runtime 执行工程操作并提供工作台。安装本地 Skills、安装 Plugin、准备 Runtime、完成视频分别检查。本地安装入口只注册上表四项，不下载其他独立 Skills 或改动已发布 Plugin。
 
 ## 本次默认 Skill 预发行
 

@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "seed": 32,
+  "left": {
+    "file": "models/CarA.glb",
+    "forward": "-Y",
+    "length_m": 4.8
+  },
+  "right": {
+    "file": "models/CarB.blend",
+    "collections": ["Vehicle", "Wheels"],
+    "wheel_collections": ["Wheels"],
+    "forward": "+X",
+    "length_m": 5.05
+  }
+}

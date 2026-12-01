@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Cinematic Compositor Shot Contract v1",
+  "type": "object",
+  "required": ["schema_version", "shot_id", "mode", "fps", "width", "height", "source"],
+  "additionalProperties": true,
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "shot_id": {"type": "string", "minLength": 1},
+    "mode": {"enum": ["fullframe", "alpha_overlay", "advanced_vfx", "motion_graphics"]},
+    "fps": {"type": "number", "exclusiveMinimum": 0, "maximum": 120},
+    "width": {"type": "integer", "minimum": 128},
+    "height": {"type": "integer", "minimum": 128},
+    "source": {"type": "string", "minLength": 1, "description": "Background video path or fullframe video, relative to manifest"},
+    "cg": {"type": "string", "description": "Foreground image sequence pattern e.g. frames/%06d.png, or alpha video"},
+    "cg_start_number": {"type": "integer", "minimum": 0},
+    "cg_x": {"type": "integer", "default": 0},
+    "cg_y": {"type": "integer", "default": 0},
+    "cg_width": {"type": "integer", "minimum": 1},
+    "cg_height": {"type": "integer", "minimum": 1},
+    "duration_seconds": {"type": "number", "exclusiveMinimum": 0},
+    "start_frame_in_master": {"type": "integer", "minimum": 0},
+    "audio_source": {"type": "string", "description": "Explicit optional shot audio; main narration normally remains in parent editor"},
+    "grade": {
+      "type": "object",
+      "properties": {
+        "contrast": {"type": "number", "minimum": 0.8, "maximum": 1.2},
+        "brightness": {"type": "number", "minimum": -0.1, "maximum": 0.1},
+        "saturation": {"type": "number", "minimum": 0.7, "maximum": 1.3},
+        "grain": {"type": "integer", "minimum": 0, "maximum": 5}
+      }
+    },
+    "narrative_purpose": {"type": "string"},
+    "entry": {"type": "string"},
+    "exit": {"type": "string"},
+    "references": {"type": "array", "items": {"type": "string"}},
+    "requires_tracking": {"type": "boolean"},
+    "requires_occlusion": {"type": "boolean"},
+    "requires_shadow_catcher": {"type": "boolean"},
+    "requires_z_depth": {"type": "boolean"}
+  }
+}

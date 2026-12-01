@@ -4,7 +4,11 @@
 
 ## 直接使用
 
-三个 Skill 已通过 `npm run install:skills` 安装后，可在新会话中使用：
+先在完整仓库根目录运行 `npm run install:skills`，再运行 `npm run doctor:skills`；四项均为 `ready` 后，下一轮对话可发现技能。当前对话可直接读取输出中真实路径下的 `SKILL.md`。安装只需要 Node.js，不依赖 `node_modules`；开始制作前再在本目录运行 `npm ci` 并检查所需 FFmpeg/FFprobe。
+
+仅安装本工具包的三个 Skill 也可在本目录运行 `npm run install:skills`；`node bin/install-skills.mjs doctor` 检查这三项。Windows 使用目录联接，macOS/Linux 使用目录符号链接，同名的其他安装不会被覆盖。
+
+本工具包提供：
 
 - `$auto-video-edit`：给出粗剪视频，完成精剪包装。
 - `$auto-video-assets`：整理自己的 SVG、图片和视频，或按主题搜集素材。

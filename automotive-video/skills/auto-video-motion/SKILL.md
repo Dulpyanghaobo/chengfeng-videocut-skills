@@ -5,6 +5,8 @@ description: 复用汽车视频二维场景和粒子组件，制作背景动效�
 
 # 汽车二维动效
 
+为本用户制作时，若存在，先读 `$CODEX_HOME/profiles/changzhang-editing.md`（默认 `~/.codex/profiles/changzhang-editing.md`）；当前要求优先，其他创作者不套用个人偏好。按变化过程组织二维动画，先看连续样片；静态卡片或图片推拉不能独自通过机制动画验收，运动不得遮挡文字/人物。
+
 解析本 Skill 真实路径后向上两级得到 `<工具包>`。读取 [组件与参数](../../references/components.md)，实际可调用组件由 `list` 返回。
 
 - 背景：ambient、network、grid，控制强度并给正文和字幕留清楚空间。
@@ -14,7 +16,7 @@ description: 复用汽车视频二维场景和粒子组件，制作背景动效�
 独立动效：
 
 ```sh
-node "<工具包>/bin/auto-video.mjs" motion-project ambient --out "<输出项目>" --width 1280 --height 720 --fps 30 --theme ice --color "#59dbff" --density 100 --intensity 0.3 --speed 1 --duration 6
+node "<工具包>/bin/auto-video.mjs" motion-project ambient --out "<输出项目>" --width 1080 --height 1920 --fps 30 --theme ice --color "#59dbff" --density 100 --intensity 0.3 --speed 1 --duration 6
 node "<工具包>/bin/auto-video.mjs" render "<输出项目>/project.json" --out "<动效.mp4>"
 ```
 

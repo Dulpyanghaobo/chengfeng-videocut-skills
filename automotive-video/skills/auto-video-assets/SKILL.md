@@ -5,6 +5,8 @@ description: 为汽车科技视频搜集、核对、入库和检索车型视频�
 
 # 汽车素材库
 
+为本用户准备视频素材时，若存在，先读 `$CODEX_HOME/profiles/changzhang-editing.md`（默认 `~/.codex/profiles/changzhang-editing.md`）。该档案不用于其他创作者。实际动作/产品展示优先用户指定视频和本地真实视频，再补网络来源；记录原始宽高与完整显示选段，不以一批静态图声称动态素材齐备，不为竖屏提前裁边放大。
+
 解析本 Skill 真实路径后向上两级得到 `<工具包>`。先读 [素材搜集与入库](../../references/asset-sourcing.md)。
 
 - 用户给目录：列出支持的文件，读取其同名 `.asset.json`，用 `batch-import` 复制入库。没有车型证据时保留 unknown；不要凭文件名把通用图标变成真实车型。

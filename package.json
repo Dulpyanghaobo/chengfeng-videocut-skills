@@ -4,6 +4,10 @@
   "private": true,
   "description": "Thin GitHub npx bootstrap for the chengfeng-videocut Codex Plugin.",
   "license": "Apache-2.0",
+  "scripts": {
+    "install:skills": "node bin/install-local-skills.cjs install",
+    "doctor:skills": "node bin/install-local-skills.cjs doctor"
+  },
   "bin": {
     "chengfeng-videocut-skills": "bin/install.cjs"
   },

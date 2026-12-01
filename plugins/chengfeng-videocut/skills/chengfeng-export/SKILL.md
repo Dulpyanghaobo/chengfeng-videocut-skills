@@ -20,6 +20,8 @@ user-invocable: true
 FFmpeg / FFprobe 已随 App 进入 Product 受管目录；纯 CLI 安装仍要求系统
 `ffmpeg ≥ 6`。缺 Chrome 会明确报错，不要试图绕过——没有它就没有字幕层和动画层。
 
+为**工程师厂长**审看或导出时，先读`$CODEX_HOME/profiles/changzhang-editing.md`（未设置 `CODEX_HOME` 时读取 `~/.codex/profiles/changzhang-editing.md`），按档案在 Studio 与同一修订的实际成片中复核代表段落。当期明确要求优先；其他创作者沿用各自要求。
+
 先读取并执行 [业务 Skill 的阶段合同](../../references/business-workflow-contract.md)
 里的「结论等级」一节。**导出不进剪辑状态机**：它不改任何项目文件、不做 CAS 写入、
 不推进 stage，产出是一个新文件，重跑一次就覆盖。所以它不需要确认卡。
@@ -50,6 +52,11 @@ node "<插件根>/scripts/videocut-cli.cjs" export <project> --keep-work --json 
 临时顶替后继续导出。
 
 ## 两步，别只跑第二步
+
+用户提供与剪后时间轴对应的口播 WAV 时，先完成上述原生导出，再通过本 Skill 的
+`scripts/publish-reviewed-audio.py --job <原生导出任务 ID> --master <剪后 WAV> --out <新 MP4>`
+封装母带。此入口读取成功任务、核对来源散列、逐帧时长和输出视频流，调用 Chengfeng
+受管媒体工具复制画面。交付前按下文验收抽帧，并与 WAV 对齐核验。
 
 ```text
 ① --dry-run 先报计划    片长、帧数、字幕屏数、画面层数、推近段数、输出尺寸
